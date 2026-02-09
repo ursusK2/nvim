@@ -7,13 +7,9 @@ return {
 	{ import = "plugins.ui" },
 	{ import = "plugins.filetree" },
 	{ import = "plugins.format"},
+  { import = "plugins.lsp-cmp"},
+--  { import = "plugins.markdown"},
 
 	-- ファイル単位のプラグイン
-	{ import = "plugins.lsp" },
-	{ import = "plugins.autopairs" },
-	{ import = "plugins.peek" },
-	{ import = "plugins.cmp" },
-	{ import = "plugins.lunasnip" },
-  { import = "plugins.markdown" },
 }
 

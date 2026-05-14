@@ -3,25 +3,19 @@ return {
   -- 🌳 Treesitter 本体（これが無いと parser 入らない）
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
     build = ":TSUpdate",
-    event = { "BufReadPost", "BufNewFile" },
+    lazy = false,
     config = function()
-      local ok, configs = pcall(require, "nvim-treesitter.configs")
-      if not ok then
-        return
-      end
+      -- main ブランチでは nvim-treesitter.configs は廃止。直接 require する
+      require("nvim-treesitter").setup({
+        ensure_installed = { "lua", "vim", "vimdoc", "markdown", "yaml", "astro" },
+      })
 
-      configs.setup({
-        ensure_installed = {
-          "lua",
-          "vim",
-          "vimdoc",
-          "markdown",
-          "yaml", -- ← CodeCompanion エラー対策の本命
-        },
-        auto_install = true,
-        highlight = { enable = true },
-        indent = { enable = true },
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function()
+          pcall(vim.treesitter.start)
+        end,
       })
     end,
   },

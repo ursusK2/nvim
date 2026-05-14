@@ -1,3 +1,5 @@
+-- leader key setting---------------------------------------
+vim.g.mapleader = " "
 ------------------------------------------------------------
 -- .env 読み込み（先に読み込む）
 ------------------------------------------------------------
@@ -33,6 +35,19 @@ require("config.keymaps")
 -- ヤンクをクリップボードへコピー
 ------------------------------------------------------------
 vim.opt.clipboard = "unnamedplus"
+
+-- WezTerm (SSH環境) で OSC 52 経由のクリップボード連携
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = {
+    ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+  },
+}
 
 ------------------------------------------------------------
 -- スペース設定

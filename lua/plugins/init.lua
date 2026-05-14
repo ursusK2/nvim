@@ -8,6 +8,7 @@ return {
 	{ import = "plugins.filetree" },
 	{ import = "plugins.format"},
   { import = "plugins.lsp-cmp"},
+  { import = "plugins.ai"},
 --  { import = "plugins.markdown"},
 
 	-- ファイル単位のプラグイン
